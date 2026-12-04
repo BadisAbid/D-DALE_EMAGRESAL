@@ -55,8 +55,8 @@ Web Audio API for sound effects and background music playback
 localStorage for the leaderboard, nickname and run counter
 Orbitron font from Google Fonts
 Project structure
-.
-├── index.html                          # the whole game (music embedded)
+
+  ├── index.html                          # the whole game (music embedded)
 
 Tuning difficulty
 
