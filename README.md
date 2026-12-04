@@ -47,7 +47,7 @@ Rename the game file to index.html (or keep the name and link to it directly).
 Push the repository to GitHub.
 Go to Settings → Pages.
 Under Build and deployment, choose Deploy from a branch, pick your main branch and the / (root) folder, then save.
-After a minute your game is live at https://YOUR_USERNAME.github.io/YOUR_REPO/.
+
 Tech
 Single self-contained HTML file (HTML, CSS and JavaScript)
 Phaser 3.80.1 for rendering, loaded from cdnjs
