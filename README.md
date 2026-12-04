@@ -1,79 +1,202 @@
 DÉDALE EMAGRESAL
 
-A neon maze-escape shooter that runs in a single HTML file. Find the exit before the clock runs out, open doors with hidden effects, blast through walls, fight 9 types of monsters and survive a boss every 3 levels. The longer you play, the worse the maze gets.
+Every door changes everything.
 
+A fast-paced neon maze shooter that runs in your browser. Navigate procedurally generated labyrinths, open mystery doors whose effects are hidden until you walk through them, blast monsters and cracked walls, survive boss fights, and reach the exit before the clock runs out.
 
-Features
-Procedurally generated mazes: every level is new, always solvable, and bigger than the last (up to 16 x 11 cells).
-Hidden door effects: walk into a ? door to find out what it does. Some doors shift their effect over time.
-Bad luck by design: bad doors outnumber good ones, and a hidden Dread meter keeps raising the odds, the monster count and the trap count.
-9 monster types: scout, hunter, tank, bomber, charger, ghost, splitter, sniper and summoner, unlocked as you level up.
-Boss every 3 levels: three rotating bosses with radial bursts, aimed volleys, minion summons and an enrage phase. The exit stays locked until the boss dies.
-Floor traps: spike plates, slow pads and warp pads, with random "corruption events" adding more as you go.
-Destructible walls: shoot the cracked magenta walls to open shortcuts.
-Cursed pickups: red orbs that help the maze, not you.
-Pause anytime with P or Esc (also pauses automatically when you leave the tab).
-Background beat (looping, low volume) plus synthesized sound effects, with a mute button.
-Local Top 10 leaderboard stored in your browser.
-The maze remembers you: every run you play adds a little starting Dread.
+Genre: Arcade maze shooter / roguelike-lite
+Platform: Any modern desktop browser
+Players: 1
+Built with: HTML, JavaScript, Phaser 3 (v3.80.1)
+
+Table of Contents
+Quick Start
+Controls
+How to Play
+Mystery Doors
+Enemies and Bosses
+Hazards and Pickups
+Scoring
+The Dread System
+Leaderboard and Saved Data
+Tips
+Technical Notes
+Project Structure
+Quick Start
+Download or clone this project.
+Open index.html in a modern browser (Chrome, Edge, Firefox, Safari).
+Enter a nickname (3 to 12 characters: letters, digits, _ or -).
+Click Play Classic Escape.
+
+No build step and no installation are needed. An internet connection is required on first load, because Phaser and the Orbitron font are loaded from a CDN.
+
 Controls
 Action	Input
-Move	W A S D or arrow keys
+Move	W A S D or Arrow keys
 Aim	Mouse
-Fire	Left mouse button (hold to keep firing)
-Pause / resume	P or Esc
-Mute	Sound button (bottom right)
-How to play
-Enter a nickname (3 to 12 characters: letters, digits, _ or -) and press Play Classic Escape.
-Reach the green EXIT door before the timer ends.
-Walk into doors to trigger their effects. Open 3 doors within 15 seconds for a bonus and a shield.
-Shoot monsters for points and cracked walls for shortcuts.
-On boss levels (3, 6, 9...) the exit is locked until the boss is defeated.
-Bank your score when you lose or quit. It is saved in your browser's Top 10.
+Fire	Hold or click the left mouse button
+Pause / Resume	P or Esc
+Mute / Unmute	Sound button (bottom right)
 
-See the full game guide (DEDALE_EMAGRESAL_Game_Guide.pdf) for every number, effect and formula.
+The game pauses automatically if the window loses focus or the tab is hidden.
 
-Run it locally
+How to Play
 
-No build step and no dependencies to install.
+Goal: Reach the green EXIT door before the timer hits zero, with your health above zero.
 
-Download or clone the repository.
-Open index.html in a modern browser (Chrome, Edge, Firefox or Safari).
+Explore the maze. Every maze is randomly generated and always solvable.
+Walk into glowing ? doors to open them. Each one triggers a random effect, good or bad.
+Shoot monsters to score points and stay alive.
+Shoot cracked magenta walls to open shortcuts. They break after 3 hits.
+Reach the EXIT to clear the level. The exit shows LOCK while a boss is alive.
+Level up. Each level has a bigger maze, more traps, tougher monsters and more bad doors.
+Level Progression
+Mazes grow each level, up to a maximum size.
+You recover 25 HP (max 100) between levels.
+Unused time carries over as a bonus (up to 20 seconds).
+Every 3rd level is a boss level. Boss levels also grant extra starting time.
+After each level you can continue or Bank score and quit to save your score to the leaderboard.
+Game Over
 
-An internet connection is needed on first load because Phaser and the Orbitron font are loaded from a CDN.
+You lose if your health reaches 0 or the timer runs out.
 
-Deploy on GitHub Pages
-Rename the game file to index.html (or keep the name and link to it directly).
-Push the repository to GitHub.
-Go to Settings → Pages.
-Under Build and deployment, choose Deploy from a branch, pick your main branch and the / (root) folder, then save.
+Mystery Doors
 
-Tech
-Single self-contained HTML file (HTML, CSS and JavaScript)
-Phaser 3.80.1 for rendering, loaded from cdnjs
-Web Audio API for sound effects and background music playback
-localStorage for the leaderboard, nickname and run counter
-Orbitron font from Google Fonts
-Project structure
+Door effects are hidden until you open them. Some doors (shown in purple) are shifting doors and re-roll their effect every few seconds, so a door that looked safe may not be.
 
-  ├── index.html                          # the whole game (music embedded)
+Beneficial Effects
+Effect	Result
+Bonus	Instant bonus points
+Secret bonus	+1000 points and +30 HP
+Repair	+35 HP
++10 seconds	Adds time to the clock
+Speed boost	Move faster for 8 s
+Shield	Block all damage for 10 s
+Double score	Doubles positive points for 12 s
+Triple laser	Fire three shots at once for 12 s
+Harmful Effects
+Effect	Result
+Penalty	Lose points
+-8 seconds	Time drained
+Slow motion	Move at half speed for 6 s
+Inverted controls	Movement is reversed for 8 s
+Swapped keys	Horizontal and vertical controls are swapped for 8 s
+Inverted score	Points you gain become losses for 10 s
+Fog of war	Your vision is limited for 8 s
+Enemy spawn	Monsters appear around the maze
+Trap	Instant damage plus a short slowdown
+Teleport	You are sent to a random location
+Random chaos	Triggers two random effects at once
 
-Tuning difficulty
+Harmful timed effects last longer on higher levels.
 
-Open the game file and look for these values in the script:
+Secret Combo
 
-What	Where
-Chance a door is bad	pickDoor() (0.55 base, +0.045 per Dread point)
-Monster stats	ET object
-Boss health	spawnBoss() (45 + 25 x tier)
-Monsters per level	build() (8 + 3 x level)
-Traps per level	build() (3 + 3 x level, capped at 45)
-Corruption event timing	step() (max(7, 16 - 1.5 x dread()))
-Music volume	music() and toggleMute() (volume slider, default 45 %)
-Level time	nextLevel() (80 + 12 x level)
-Credits and licensing
-Game design and code: YOUR NAME
-Engine: Phaser (MIT License)
-Font: Orbitron (SIL Open Font License)
-Background beat: a third-party "type beat" instrumental embedded in the game file. I do not own this music. Before making the repository public, check the licence terms of the beat with its original producer, or replace it with music you have the rights to use.
+Open 3 doors within 15 seconds to earn +500 points and an 8 second shield.
 
+Enemies and Bosses
+
+New monster types appear as you progress. Enemies also get tougher, faster and more numerous with every level.
+
+Enemy	Unlocks	Behavior
+Scout	Level 1	Fast and fragile
+Hunter	Level 1	Chases you and fires projectiles
+Tank	Level 1	Slow and very durable, hits hard
+Bomber	Level 2	Rushes you and explodes on contact
+Charger	Level 2	Telegraphs, then dashes at high speed
+Ghost	Level 3	Passes through walls
+Splitter	Level 3	Splits into two scouts when killed
+Sniper	Level 4	Keeps its distance and fires fast, damaging shots
+Summoner	Level 5	Stays back and spawns scouts
+Bosses
+
+A boss appears on every third level. The exit stays locked until the boss is dead.
+
+Boss Level	Boss
+3	The Warden
+6	The Hive Queen
+9	The Devourer
+
+Bosses then repeat with greater strength. They fire bullet patterns, summon minions, and enrage at 50% health (faster, more aggressive, spawns extra scouts). Defeating a boss restores 40 HP, adds 20 seconds, and destroys all remaining minions.
+
+Hazards and Pickups
+Floor Traps
+Trap	Effect
+Spikes	Extend and retract on a cycle and damage you when active
+Slime	Slows you down while you stand in it
+Warp pad	Teleports you to a random location
+Pickups
+
+Colored crystals are scattered around the maze. Good ones (heal, shield, speed, time, double score, laser) are scarce on later levels, while harmful ones (slow, invert, swap, spawn, drain, fog) become more common.
+
+The Maze Corrupts
+
+Every so often the maze corrupts, adding new traps, spawning monsters, or re-rolling shifting doors. The interval gets shorter as dread rises.
+
+Scoring
+Source	Points
+Scout	100
+Hunter	200
+Bomber	250
+Charger / Ghost / Splitter / Sniper	300 to 350
+Tank	400
+Summoner	450
+Boss	2000 × boss tier
+Destroyed wall	50
+Door bonuses	100 to 1000
+Level cleared	Remaining seconds × 10
+
+Score can never drop below zero. Watch out for Inverted score and Double score effects, which change how points are applied.
+
+The Dread System
+
+Dread is a hidden difficulty meter shown in the HUD. It rises with:
+
+Level number
+Time spent in the current level
+How many times you have played (up to 12 runs)
+
+Higher dread means more bad doors, more frequent maze corruptions, more enemy spawns and larger enemy waves. The main menu shows your starting dread based on previous runs. The maze remembers you.
+
+Leaderboard and Saved Data
+
+Your Top 10 scores are shown on the main menu and game over screen. Data is stored locally in your browser (localStorage):
+
+Key	Purpose
+dedale_lb	Leaderboard entries
+dedale_nick	Last used nickname
+dedale_plays	Number of runs played
+
+Clearing your browser data resets the leaderboard and dread. Scores are per device and per browser and are not shared online.
+
+Each entry tracks score, doors opened, kills, walls destroyed and level reached. The end screen also shows time used, shots fired and accuracy.
+
+Tips
+Explore early. Doors and pickups are worth more when you take them with time to spare.
+Treat purple doors with caution. Their effects change, so the timing of when you open them matters.
+Use shortcuts. Cracked walls can save precious seconds.
+Chain doors for the 3-door combo and a free shield.
+Don't stand still around a Bomber or Charger. Keep moving and shoot first.
+Hunt Summoners first. They keep creating more enemies.
+Save the shield for boss fights, if you get the choice.
+Bank your score if the next level looks too risky.
+Technical Notes
+Single-file game: all code, styles and the background music (embedded as Base64) live in index.html.
+Sound effects are synthesized in real time with the Web Audio API.
+Rendering uses Phaser 3 with procedural vector graphics, so there are no image assets.
+Mazes are generated with a randomized depth-first search, which guarantees a path from start to exit, with extra loops and destructible walls added on top.
+The layout is responsive and scales to the window size.
+
+Requirements: a modern browser with JavaScript and Web Audio enabled, plus internet access for the CDN-hosted Phaser library and Orbitron font. For fully offline play, download phaser.min.js and the font, then update the <script> and <link> references in index.html.
+
+Project Structure
+.
+├── index.html    # The entire game
+└── README.md     # This file
+License
+
+Add your license here (for example, MIT).
+
+Credits
+
+Game design and development: your name here Engine: Phaser Font: Orbitron by Matt McInerney (SIL Open Font License)
